@@ -1,0 +1,944 @@
+:root {
+  --plum: #3a2430;
+  --plum-raised: #573a4a;
+  --plum-line: #6f4f60;
+  --teal: #2a7389;
+  --butter: #f3bd49;
+  --butter-pale: #ffe6a6;
+  --paper: #fbfcfe;
+  --ink: #2a1d24;
+  --rose: #b8404f;
+  --blush: #f0b3b0;
+  --edge: clamp(1rem, 4vw, 4rem);
+
+  color: var(--paper);
+  background: var(--plum);
+  color-scheme: dark;
+  font: 500 1rem/1.5 "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+body,
+p,
+h2,
+h3,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--butter);
+  outline-offset: 3px;
+}
+.icon {
+  width: 1.375rem;
+  height: 1.375rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The two sides of the call, with the ribbons running along the seam. */
+.call {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100dvh;
+  min-height: 30rem;
+}
+.hers {
+  position: relative;
+  overflow: hidden;
+}
+.yours {
+  position: relative;
+  padding: 2.75rem var(--edge) 1.5rem;
+}
+.seam {
+  position: absolute;
+  z-index: 3;
+  inset: -2.25rem 0 auto;
+  width: 100%;
+  height: 4.5rem;
+  pointer-events: none;
+}
+
+/* Mika in her room */
+.scene,
+.scene > *,
+.away {
+  position: absolute;
+  inset: 0;
+}
+.room,
+.desk,
+.away {
+  background: 50% 100% / cover;
+}
+.room,
+.away {
+  background-color: #6d5767;
+  background-image: url("/room-night.webp");
+}
+.desk {
+  background-image: url("/desk-night.webp");
+}
+[data-time="day"] > .room,
+.away[data-time="day"] {
+  background-image: url("/room-day.webp");
+}
+[data-time="day"] > .desk {
+  background-image: url("/desk-day.webp");
+}
+.mika canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.scene[data-loaded="true"] canvas {
+  opacity: 1;
+}
+.away {
+  display: grid;
+  place-items: center;
+}
+.away button {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.8rem 1.3rem;
+  border-radius: 99px;
+  background: var(--plum);
+}
+
+/* Captions */
+.her-words {
+  position: absolute;
+  left: calc(var(--edge) - 0.5rem);
+  bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: min(37vw, 34rem);
+  max-height: calc(4lh + 0.5rem);
+  padding: 0 0.5rem 0.5rem;
+  overflow: hidden;
+  /* Older lines scroll out of the top whole, without leaving their outline behind. */
+  mask-image: linear-gradient(transparent, #000 0.2em);
+  font-size: clamp(1.4rem, 2.15vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.24;
+}
+.her-words p {
+  -webkit-text-stroke: 0.3em var(--plum);
+  paint-order: stroke fill;
+  overflow-wrap: break-word;
+}
+.her-words[data-quiet="true"] p {
+  opacity: 0.85;
+}
+.your-words {
+  flex: 1;
+  display: grid;
+  gap: 0.9rem;
+  align-content: end;
+  min-width: 0;
+}
+.your-words-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 2lh;
+  overflow: hidden;
+  font-size: clamp(1.1rem, 1.45vw, 1.45rem);
+  line-height: 1.34;
+}
+/* A warning is shown whole, even if that takes a third line. */
+.your-words-text[data-warning="true"] {
+  height: auto;
+  min-height: 2lh;
+}
+.your-words-text p {
+  max-width: 34em;
+  color: var(--butter-pale);
+  overflow-wrap: break-word;
+}
+.hint {
+  color: #cdb2c0;
+}
+
+/* Your side, off the call */
+.off-call {
+  display: flex;
+  gap: 2rem 4rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 7.2rem;
+}
+.pitch {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 44rem;
+  font-size: 1.125rem;
+}
+.fine-print {
+  color: #cdb2c0;
+  font-size: 0.95rem;
+}
+.fine-print button,
+.key-box p button,
+.key-box a {
+  padding: 0;
+  background: none;
+  color: var(--butter-pale);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.key-box {
+  display: grid;
+  gap: 0.5rem;
+  flex: 0 1 29rem;
+}
+.key-box label {
+  font-weight: 700;
+}
+.key-box p {
+  color: #cdb2c0;
+  font-size: 0.95rem;
+}
+.key-box p button {
+  margin-left: 0.6rem;
+}
+.key-box #key-problem {
+  color: var(--blush);
+}
+.key-row {
+  display: flex;
+  gap: 0.5rem;
+}
+.key-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 1.1rem;
+  border: 2px solid var(--plum-line);
+  border-radius: 99px;
+  background: #23151d;
+}
+.key-row input::placeholder {
+  color: #cdb2c0;
+  opacity: 1;
+}
+.key-row input:focus {
+  outline: none;
+  border-color: var(--butter);
+}
+.key-row input[aria-invalid="true"] {
+  border-color: var(--blush);
+}
+.key-row button {
+  flex: none;
+  padding: 0.65rem 1.4rem;
+  border-radius: 99px;
+  background: var(--butter);
+  color: var(--ink);
+  font-weight: 700;
+  transition: background 0.15s;
+}
+.key-row button:hover:enabled {
+  background: var(--butter-pale);
+}
+.key-row button:disabled {
+  background: var(--plum-raised);
+  color: #cdb2c0;
+}
+.call-button {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex: none;
+  padding: 1rem 1.9rem 1rem 1.6rem;
+  border-radius: 99px;
+  background: var(--butter);
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-weight: 700;
+  transition: background 0.15s;
+}
+.call-button .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.call-button:hover:enabled {
+  background: var(--butter-pale);
+}
+.call-button:disabled {
+  background: var(--plum-raised);
+  color: #cdb2c0;
+}
+
+/* Your side, on the call */
+.on-call {
+  display: flex;
+  gap: 1.5rem 2rem;
+  align-items: flex-end;
+  min-height: 7.2rem;
+}
+.controls {
+  display: grid;
+  gap: 0.7rem;
+  justify-items: end;
+  flex: none;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.control {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  padding: 0.65rem 1.15rem 0.65rem 0.95rem;
+  border-radius: 99px;
+  background: var(--plum-raised);
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.control:hover {
+  background: var(--plum-line);
+}
+.control[aria-pressed="true"] {
+  background: var(--teal);
+}
+.control.mute[aria-pressed="true"] {
+  background: var(--blush);
+  color: var(--ink);
+}
+/* Mute, and an arrow for choosing the microphone. */
+.mic {
+  display: flex;
+  gap: 2px;
+}
+.mic .mute:not(:last-child) {
+  padding-right: 0.8rem;
+  border-radius: 99px 0 0 99px;
+}
+.mic-picker {
+  position: relative;
+  padding: 0.65rem 0.75rem 0.65rem 0.6rem;
+  border-radius: 0 99px 99px 0;
+}
+.mic-picker[data-needed="true"] {
+  background: var(--butter);
+  color: var(--ink);
+}
+.mic-picker:has(:focus-visible) {
+  outline: 3px solid var(--butter);
+  outline-offset: 3px;
+}
+.mic-picker .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+/* Invisible, but it's what you click. */
+.mic-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: pointer;
+  opacity: 0;
+}
+.control.end {
+  background: var(--rose);
+}
+.control.end:hover {
+  background: #cc5262;
+}
+.meter {
+  color: #cdb2c0;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.type {
+  display: flex;
+  align-items: center;
+  width: min(100%, 24rem);
+  border-bottom: 2px solid var(--plum-line);
+}
+.type:focus-within {
+  border-color: var(--butter);
+}
+.type input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+}
+.type input:focus {
+  outline: none;
+}
+.type input::placeholder {
+  color: #cdb2c0;
+  opacity: 1;
+}
+.type button {
+  display: grid;
+  padding: 0.3rem;
+  background: none;
+  color: var(--butter);
+}
+.preview {
+  flex: none;
+  display: grid;
+  gap: 0.35rem;
+  width: 12.5rem;
+}
+.preview video {
+  width: 100%;
+  height: 7rem;
+  border-radius: 6px;
+  background: #23151d;
+  object-fit: contain;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color 0.2s;
+}
+.preview[data-reading="true"] video {
+  outline-color: #8fd0dc;
+}
+.preview figcaption {
+  color: #cdb2c0;
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+.problem {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 6px;
+  background: var(--blush);
+  color: var(--ink);
+}
+.problem button {
+  flex: none;
+  padding: 0;
+  background: none;
+  text-decoration: underline;
+}
+
+/* Notes, in Mika's handwriting */
+.notes {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: calc(var(--edge) - 1rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.6rem;
+  align-content: start;
+  width: 19rem;
+  max-height: calc(100% - 3rem);
+  padding: 1.75rem 1rem 1rem;
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.note {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.15rem 1.1rem 0.85rem;
+  border-radius: 2px;
+  background: var(--paper);
+  box-shadow: 0 6px 14px rgb(42 20 32 / 0.3);
+  color: var(--ink);
+  font: 400 1.02rem/1.42 "Klee One", "Zen Maru Gothic", cursive;
+  animation: pin 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+}
+.note::before {
+  content: "";
+  position: absolute;
+  top: -0.55rem;
+  left: 50%;
+  width: 4.5rem;
+  height: 1.15rem;
+  background: repeating-linear-gradient(90deg, #5fa9bb 0 0.5rem, #77bccb 0.5rem 1rem);
+  opacity: 0.88;
+  transform: translateX(-50%) rotate(-2deg);
+}
+.note[data-kind="reminder"]::before {
+  background: repeating-linear-gradient(90deg, #eab744 0 0.5rem, #f4cb6c 0.5rem 1rem);
+}
+.note h3 {
+  font: 600 1.2rem/1.25 "Klee One", "Zen Maru Gothic", cursive;
+}
+.note p {
+  overflow-wrap: anywhere;
+}
+.note-step,
+.note-done-in {
+  color: #5d4a54;
+}
+.note-done-in {
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.note-meta {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  justify-content: space-between;
+  color: #5d4a54;
+  font-size: 0.92rem;
+  line-height: 20px;
+}
+.note-meta-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.note-clock {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.note-track {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  height: 4px;
+  margin: 0.1rem 0 0.2rem;
+}
+.note-segment {
+  flex: 1;
+  min-width: 0;
+  height: 3px;
+  border-radius: 1px;
+}
+.note-segment[data-state="done"] {
+  background: var(--teal);
+}
+.note-segment[data-state="current"] {
+  background: repeating-linear-gradient(90deg, var(--teal) 0 8px, transparent 8px 14px);
+  animation: stitch 0.7s linear infinite;
+}
+.note-segment[data-state="todo"] {
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #b8aeb4 0 3px, transparent 3px 6px);
+}
+.note-segment[data-state="failed"] {
+  background: var(--rose);
+}
+.note-plan {
+  display: grid;
+  gap: 5px;
+  padding: 0;
+  list-style: none;
+}
+.note-plan li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 0 7px;
+  align-items: start;
+}
+.note-mark {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex: none;
+}
+.note-plan li[data-state="done"] .note-mark,
+.note-plan li[data-state="current"] .note-mark {
+  color: var(--teal);
+}
+.note-plan li[data-state="todo"] .note-mark {
+  color: #7a6a73;
+}
+.note-plan-body {
+  min-width: 0;
+}
+.note-plan-label {
+  display: block;
+  font-size: 0.94rem;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.note-plan li[data-state="done"] .note-plan-label {
+  color: #5d4a54;
+}
+.note-plan li[data-state="current"] .note-plan-label {
+  color: var(--ink);
+}
+.note-plan li[data-state="todo"] .note-plan-label {
+  color: #6b5a64;
+}
+.note-detail {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  height: 36px;
+  margin-top: 2px;
+  color: #5d4a54;
+  font-size: 0.88rem;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+/* With two or more jobs running, each note lists only the step it's on. The steps are
+   stacked in one spot, so a note is as tall as its longest and never changes height. */
+.notes[data-compact="true"] .note-plan li {
+  grid-area: 1 / 1;
+  grid-template-columns: minmax(0, 1fr);
+}
+.notes[data-compact="true"] .note-plan li:not([data-state="current"]) {
+  visibility: hidden;
+  padding-bottom: 20px; /* where its detail would go */
+}
+.notes[data-compact="true"] .note-mark {
+  display: none;
+}
+.notes[data-compact="true"] .note-detail {
+  display: block;
+  height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.note[data-kind="reminder"][data-status="working"]::after {
+  content: "";
+  height: 2px;
+  margin-top: 0.35rem;
+  background: repeating-linear-gradient(90deg, var(--teal) 0 8px, transparent 8px 14px);
+  animation: stitch 0.7s linear infinite;
+}
+.note[data-status="cancelled"] {
+  opacity: 0.8;
+}
+.note-picture {
+  width: 100%;
+  max-height: 10rem;
+  object-fit: cover;
+}
+.note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+.note-actions button {
+  white-space: nowrap;
+}
+.note-actions button,
+.open-note a {
+  padding: 0;
+  background: none;
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.notes :focus-visible,
+.open-note :focus-visible {
+  outline-color: var(--teal);
+}
+.open-note {
+  position: absolute;
+  z-index: 2;
+  top: 1.25rem;
+  right: var(--edge);
+  bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  /* Stops short of Mika, so you can still see her while you read. */
+  width: clamp(22rem, 33vw, 38rem);
+  border-radius: 3px;
+  background: var(--paper);
+  box-shadow: 0 14px 40px rgb(42 20 32 / 0.45);
+  color: var(--ink);
+  color-scheme: light;
+}
+.open-note:focus {
+  outline: none;
+}
+.open-note header {
+  display: flex;
+  gap: 1rem;
+  align-items: start;
+  justify-content: space-between;
+  padding: 1.4rem 1.2rem 0.8rem 1.8rem;
+}
+.open-note h2 {
+  font: 600 1.7rem/1.2 "Klee One", "Zen Maru Gothic", cursive;
+}
+.open-note .close {
+  display: grid;
+  padding: 0.35rem;
+  background: none;
+}
+.open-note-body {
+  overflow-y: auto;
+  padding: 0 1.8rem 1.8rem;
+  overflow-wrap: anywhere;
+}
+.open-note-body :is(p, ul, ol, table, pre, blockquote) {
+  margin: 0 0 0.9rem;
+}
+.open-note-body :is(h1, h2, h3, h4) {
+  margin: 1.3rem 0 0.4rem;
+  font: 700 1.12rem/1.35 "Zen Maru Gothic", sans-serif;
+}
+.open-note-body :is(ul, ol) {
+  padding-left: 1.3rem;
+}
+.open-note-body img {
+  display: block;
+  max-width: 100%;
+  margin-bottom: 1rem;
+  border-radius: 2px;
+}
+.open-note-body table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  overflow-wrap: normal;
+}
+.open-note-body :is(th, td) {
+  padding: 0.4rem 0.9rem 0.4rem 0;
+  border-bottom: 1px solid #d8d3dc;
+  text-align: left;
+  vertical-align: top;
+}
+.open-note-body :is(code, pre) {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9rem;
+}
+.open-note-body pre {
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  background: #eef1f6;
+}
+
+/* The small window that floats over your work */
+.popped {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--plum);
+}
+.popped .scene {
+  bottom: 3.75rem;
+}
+.popped-jobs {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  display: grid;
+  gap: 6px;
+  padding: 7px 12px 6px;
+  border-bottom: 1px solid #d8d3dc;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 0.875rem/1.25 "Klee One", "Zen Maru Gothic", cursive;
+}
+.popped-job {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.popped-job-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+  min-width: 0;
+  line-height: 18px;
+}
+.popped-job-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.popped-job-meta {
+  flex: none;
+  color: #5d4a54;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+.popped-job[data-status="done"] .popped-job-meta {
+  color: var(--teal);
+}
+.popped-job[data-status="failed"] .popped-job-meta {
+  color: var(--rose);
+}
+.popped-jobs .note-track {
+  margin: 0;
+  height: 3px;
+}
+.popped-more {
+  color: #5d4a54;
+  font-size: 0.78rem;
+  line-height: 15px;
+}
+.popped .her-words {
+  left: 0.5rem;
+  bottom: 4rem;
+  width: calc(100% - 1rem);
+  max-height: calc(3lh + 0.5rem);
+  font-size: 1.25rem;
+}
+.popped-controls {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: center;
+  height: 3.75rem;
+}
+
+@keyframes pin {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem) rotate(1.5deg);
+  }
+}
+@keyframes stitch {
+  to {
+    background-position-x: 14px;
+  }
+}
+
+@media (max-width: 68rem) {
+  .on-call {
+    flex-wrap: wrap;
+  }
+  .controls {
+    grid-auto-flow: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+@media (max-width: 48rem) {
+  .her-words {
+    width: calc(100% - 2 * var(--edge) + 1rem);
+  }
+  .off-call {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .key-box {
+    flex: none;
+  }
+  .call-button {
+    justify-content: center;
+  }
+  .controls {
+    grid-auto-flow: row;
+    justify-items: start;
+  }
+  .preview {
+    width: 8rem;
+  }
+  .preview video {
+    height: 4.5rem;
+  }
+  /* Titles, progress and what went wrong, clear of the captions. */
+  .notes {
+    width: 14.5rem;
+    max-height: calc(100% - 10rem);
+    padding: 1.25rem 0.75rem 0.75rem;
+    gap: 0.85rem;
+  }
+  .note {
+    gap: 0.3rem;
+    padding: 0.75rem 0.8rem 0.6rem;
+  }
+  .note-actions {
+    column-gap: 0.75rem;
+  }
+  .note h3 {
+    font-size: 1.05rem;
+  }
+  .note-plan li {
+    grid-area: 1 / 1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .notes[data-compact] .note-plan li:not([data-state="current"]) {
+    visibility: hidden;
+    padding-bottom: 0;
+  }
+  .note-plan-label,
+  .note[data-status="failed"] > p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .notes[data-compact="true"] .note-plan-label {
+    -webkit-line-clamp: 1;
+  }
+  .notes[data-compact] .note-detail,
+  .note-mark,
+  .note-summary,
+  .note-picture {
+    display: none;
+  }
+  .open-note {
+    inset: 0.75rem 0.75rem 2.5rem;
+    width: auto;
+  }
+}
+@media (max-height: 42rem) {
+  .yours {
+    padding-block: 2.25rem 1rem;
+  }
+  .her-words {
+    max-height: calc(3lh + 0.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

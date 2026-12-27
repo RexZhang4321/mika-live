@@ -1,0 +1,9 @@
+node_modules/
+dist/
+test-results/
+*.log
+
+# Your OpenAI key
+.env
+.env.*
+!.env.example

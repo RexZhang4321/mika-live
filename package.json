@@ -1,0 +1,39 @@
+{
+  "name": "mika-live",
+  "version": "0.1.0",
+  "description": "A video call with an animated friend, on OpenAI's full-duplex voice model.",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:RexZhang4321/mika-live",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/index.ts",
+    "check": "tsc",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "@fontsource/klee-one": "^5.3.2",
+    "@fontsource/zen-maru-gothic": "^5.3.2",
+    "@pixiv/three-vrm": "^3.7.0",
+    "dompurify": "^3.5.2",
+    "marked": "^18.4.4",
+    "openai": "^7.82.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
