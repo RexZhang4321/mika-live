@@ -4,7 +4,7 @@ A video call with an animated friend, running on OpenAI's full-duplex voice mode
 
 ![On a call with Mika](docs/call.webp)
 
-[Download a video of a call](docs/demo.mp4?raw=true) (80 seconds, 6 MB). It's unedited, and the caller's voice is synthetic.
+[Download a video of a call](https://github.com/RexZhang4321/mika-live/raw/main/docs/demo.mp4) (80 seconds, 6 MB). It's unedited, and the caller's voice is synthetic.
 
 ## Set it up
 
